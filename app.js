@@ -564,6 +564,18 @@
     svg.on("dblclick", (e) => { e.preventDefault(); clearSelection(); });
   }
 
+  // ---------------------------------------------------------------- video
+  function toggleVideo() {
+    const video = d3.select("#video"), frame = video.select("iframe").node();
+    const open = video.property("hidden");
+    video.property("hidden", !open);
+    d3.select("main").classed("show-video", open);
+    d3.select("#videotoggle").text(open ? "Back to dashboard" : "Watch video");
+    hideTip();
+    if (open && !frame.src) frame.src = frame.dataset.src;        // YouTube loads only when first opened
+    if (!open) frame.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', "https://www.youtube.com");
+  }
+
   // ---------------------------------------------------------------- boot
   async function init() {
     state.meta = await d3.json("data/sequences.json");
@@ -571,6 +583,7 @@
     renderLegend();
     const showAll = () => showSeqs(state.seqs.map(s => s.sid));
     d3.select("#showall").on("click", showAll);
+    d3.select("#videotoggle").on("click", toggleVideo);
     d3.selectAll('input[name="dist"]').on("change", (e) => {
       state.dist = e.target.value;
       hideTip();

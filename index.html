@@ -13,6 +13,7 @@
       <h1>Cell movement and mitosis</h1>
       <div id="legend" aria-label="Cell line colors"></div>
     </div>
+    <button id="videotoggle" type="button" aria-controls="video">Watch video</button>
     <p class="sub">Ground-truth annotations · 25 sequences · 4 cell lines. Two different clocks: Graph 2 counts hours since each
       track started; Graph 3 counts hours since the video started. The views are linked by sequence, cell and lineage ids.</p>
     <p class="hint">Click a bar to see one sequence alone · use the checkboxes to combine sequences · click a division tick or
@@ -53,6 +54,12 @@
       </div>
       <p id="brushinfo" class="cap"></p>
       <svg id="g3svg"></svg>
+    </section>
+    <section id="video" aria-label="Project video" hidden>
+      <iframe data-src="https://www.youtube.com/embed/GnFfq1B3sbc?si=MCVzIrOTNre17vo7&amp;enablejsapi=1"
+        title="YouTube video player"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </section>
   </main>
   <div id="tip" role="tooltip"></div>
