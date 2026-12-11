@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cell Movement Dashboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="title-row">
+      <h1>Cell movement and mitosis</h1>
+      <div id="legend" aria-label="Cell line colors"></div>
+    </div>
+    <p class="sub">Ground-truth annotations · 25 sequences · 4 cell lines. Two different clocks: Graph 2 counts hours since each
+      track started; Graph 3 counts hours since the video started. The views are linked by sequence, cell and lineage ids.</p>
+    <p class="hint">Click a bar to see one sequence alone · use the checkboxes to combine sequences · click a division tick or
+      near a track line to highlight it · drag across the timeline to pick a time range · double-click Graph 2 or 3 to clear.</p>
+  </header>
+  <main>
+    <section id="g1" class="panel">
+      <div class="head">
+        <h2>1 &nbsp;How often cells divide, by sequence</h2>
+        <button id="showall" type="button">Show all 25</button>
+      </div>
+      <p class="cap">Recorded divisions per 100 cell-hours (1 cell watched for 1 hour = 1 cell-hour).
+        Filled = shown in Graphs 2 and 3; hollow = hidden.</p>
+      <svg id="g1svg"></svg>
+    </section>
+    <section id="g2" class="panel">
+      <div class="head">
+        <h2>2 &nbsp;How far each tracked cell moves</h2>
+        <fieldset class="toggle" aria-label="Distance shown">
+          <label><input type="radio" name="dist" value="corr" checked><span>Corrected</span></label>
+          <label><input type="radio" name="dist" value="raw"><span>Raw</span></label>
+        </fieldset>
+      </div>
+      <p class="cap"><span id="g2cap"></span> <span id="g2note"></span></p>
+      <div class="plot">
+        <canvas id="g2base"></canvas>
+        <canvas id="g2focus"></canvas>
+        <svg id="g2svg"></svg>
+      </div>
+    </section>
+    <section id="g3" class="panel">
+      <div class="g3-head">
+        <div>
+          <h2>3 &nbsp;When divisions happen, by lineage</h2>
+          <p id="g3cap" class="cap"></p>
+        </div>
+        <div id="seqinfo"></div>
+      </div>
+      <p id="brushinfo" class="cap"></p>
+      <svg id="g3svg"></svg>
+    </section>
+  </main>
+  <div id="tip" role="tooltip"></div>
+  <script src="lib/d3.v7.9.0.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
